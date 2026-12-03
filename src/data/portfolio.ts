@@ -238,12 +238,13 @@ export const projects: Project[] = [
 ];
 
 export const additionalWork: AdditionalWork[] = [
-  { name: 'Veta', description: 'Extracts YouTube video and playlist transcripts and prepares prompts for an AI agent to turn them into timestamped learning notes.', tag: 'CLI · Developer tooling', url: 'https://github.com/cmglezpdev/veta' },
-  { name: 'Eta Harness', description: 'A local coding agent with a web UI, on the Vercel AI SDK. I build each part of an agent harness on its own, write an ADR for every decision, and document how the part works. It is a coding agent so it can practice on a real shell and filesystem, not on invented tools.', tag: 'AI agents · Learning project', url: 'https://github.com/cmglezpdev/eta-harness' },
   { name: 'OpenYap', description: 'Open-source dictation for macOS. Press a hotkey, speak, and it pastes the cleaned text at your cursor, using your own API key. Pre-0.1 and not usable day to day yet.', tag: 'macOS app · Early build', url: 'https://github.com/cmglezpdev/openyap' },
   { name: 'Dogear', description: 'A local desktop reader for PDF and EPUB books with highlights, notes, ink, and reading stats. Next I want an MCP server so an AI agent can read a book together with my notes on it. A first version, still rough.', tag: 'Desktop app · Early build', url: 'https://github.com/cmglezpdev/dogear' },
-  { name: 'QR Generator', description: 'A free QR-code generator with configurable styles and no account required. Shared publicly, with feedback from people using it.', tag: 'Web tool · QR codes', url: 'https://qr-generator.linkseek.app/' },
+  { name: 'Caffeinate', description: 'A menu bar app and command-line tool that keeps your computer awake while a build, a download, or any long task runs. Built with Rust and Tauri for macOS, Windows, and Linux.', tag: 'Desktop app · CLI', url: 'https://caffeinate.cmglezp.dev' },
+  { name: 'Veta', description: 'Extracts YouTube video and playlist transcripts and prepares prompts for an AI agent to turn them into timestamped learning notes.', tag: 'CLI · Developer tooling', url: 'https://github.com/cmglezpdev/veta' },
+  { name: 'Eta Harness', description: 'A local coding agent with a web UI, on the Vercel AI SDK. I build each part of an agent harness on its own, write an ADR for every decision, and document how the part works. It is a coding agent so it can practice on a real shell and filesystem, not on invented tools.', tag: 'AI agents · Learning project', url: 'https://github.com/cmglezpdev/eta-harness' },
   { name: 'AWS & Terraform lab', description: 'Hands-on AWS and Terraform exercises with deployment tests, architecture diagrams, and notes on service choices.', tag: 'Cloud · Learning projects', url: 'https://github.com/cmglezpdev/terraform-aws-lab' },
+  { name: 'QR Generator', description: 'A free QR-code generator with configurable styles and no account required. Shared publicly, with feedback from people using it.', tag: 'Web tool · QR codes', url: 'https://qr-generator.linkseek.app/' },
   // { name: 'System design lab', description: 'A URL-shortener experiment exploring load testing, caching, and PostgreSQL replication.', tag: 'Backend · Learning project', url: 'https://github.com/cmglezpdev/link-shortener-scalability-lab' },
 ];
 
@@ -264,7 +265,7 @@ export const openSource: OpenSourceContribution[] = [
     about: 'Reactive database for app developers',
     logo: '/images/open-source/convex.webp',
     pulls: [
-      { number: 667, summary: 'Keeps the unsaved environment variables in the dashboard when you paste another one.', state: 'open' },
+      { number: 667, summary: 'Keeps the unsaved environment variables in the dashboard when you paste another one. A maintainer merged it in an internal commit, so the pull request shows as closed.', state: 'merged' },
     ],
   },
   {
