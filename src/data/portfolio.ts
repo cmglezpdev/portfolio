@@ -4,7 +4,7 @@ export const profile: Profile = {
   name: 'Carlos Manuel González',
   shortName: 'Carlos Manuel',
   title: 'AI Software Engineer',
-  email: 'cmglezpdev@gmail.com',
+  email: 'carlos@cmglezp.dev',
   location: 'Mexico',
   description: 'I build backend services, payment systems, and full-stack SaaS products, including AI-powered applications with agentic workflows. I care about scalable systems, software architecture, and system design. I use coding agents in my daily development workflow. B.Sc. in Computer Science.',
   portrait: '/images/profile/carlos-manuel.webp',
