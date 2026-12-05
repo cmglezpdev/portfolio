@@ -238,7 +238,7 @@ export const projects: Project[] = [
 ];
 
 export const additionalWork: AdditionalWork[] = [
-  { name: 'OpenYap', description: 'Open-source dictation for macOS. Press a hotkey, speak, and it pastes the cleaned text at your cursor, using your own API key. Pre-0.1 and not usable day to day yet.', tag: 'macOS app · Early build', url: 'https://openyap.cmglezp.dev' },
+  { name: 'OpenYap', description: 'Open-source dictation for macOS. Press a hotkey, speak, and it pastes the cleaned text at your cursor, using your own API key.', tag: 'macOS app · Dictation', url: 'https://openyap.cmglezp.dev' },
   { name: 'Dogear', description: 'A local desktop reader for PDF and EPUB books with highlights, notes, ink, and reading stats. Next I want an MCP server so an AI agent can read a book together with my notes on it. A first version, still rough.', tag: 'Desktop app · Early build', url: 'https://github.com/cmglezpdev/dogear' },
   { name: 'Caffeinate', description: 'A menu bar app and command-line tool that keeps your computer awake while a build, a download, or any long task runs. Built with Rust and Tauri for macOS, Windows, and Linux.', tag: 'Desktop app · CLI', url: 'https://caffeinate.cmglezp.dev' },
   { name: 'Veta', description: 'Extracts YouTube video and playlist transcripts and prepares prompts for an AI agent to turn them into timestamped learning notes.', tag: 'CLI · Developer tooling', url: 'https://github.com/cmglezpdev/veta' },
