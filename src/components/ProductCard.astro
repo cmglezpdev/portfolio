@@ -14,7 +14,6 @@ const linkClass = 'inline-flex min-h-10 items-center gap-1.5 text-control font-s
   {product.images.length > 0 ? (
     <a href={product.images[0].src} data-preview aria-haspopup="dialog" data-title={product.name} data-href={product.website ?? product.source} data-external-label={product.website ? 'Visit website' : 'View source'} data-caption={caption} aria-label={`Enlarge ${product.name} screenshots`} class="group/preview relative block w-full cursor-zoom-in overflow-hidden rounded-sm border border-line text-left">
       <ProjectPreview name={product.name} images={product.images} cover />
-      <span class="absolute right-3 bottom-3 flex size-8 items-center justify-center rounded-full border border-line bg-paper/90 text-ink backdrop-blur-sm transition-colors group-hover/preview:bg-accent group-hover/preview:text-on-accent"><Icon name="plus" /></span>
       <span class="absolute bottom-3 left-3 rounded-sm bg-paper/90 px-2 py-1 font-mono text-meta text-muted">{caption}</span>
     </a>
   ) : (
