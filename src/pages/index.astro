@@ -113,11 +113,21 @@ const articles = await getArticles();
         <div class="grid gap-x-8 gap-y-14 md:grid-cols-2">{products.map((product) => <ProductCard product={product} />)}</div>
         <div class="mt-16 border-t border-line pt-7">
           <h3 class="mb-4 font-mono text-meta uppercase tracking-[.15em] text-muted">Case studies</h3>
-          {caseStudies.map((project) => <a href={`/work/${project.slug}/`} class="group flex items-center gap-5 border-b border-line py-5 sm:gap-6">
-            <div class="relative aspect-[16/10] w-28 shrink-0 overflow-hidden rounded-sm border border-line bg-surface sm:w-40"><img src={project.images[0]?.src} alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover object-top" /></div>
-            <div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-x-4 gap-y-1"><h4 class="text-role font-semibold transition-colors group-hover:text-accent">{project.name}</h4><span class="font-mono text-meta text-muted">{project.category}</span></div><p class="mt-1 text-body text-copy">{project.headline}</p></div>
-            <span class="hidden shrink-0 items-center gap-2 text-control font-semibold text-accent sm:inline-flex">Read<span class="sr-only">: {project.name}</span> <Icon name="arrow" class="size-4 transition-transform motion-safe:group-hover:translate-x-1" /></span>
-          </a>)}
+          {caseStudies.map((project) => {
+            const external = project.links[0];
+            const isSource = external?.url.includes('github.com');
+            return <article class="group relative flex items-center gap-5 border-b border-line py-5 sm:gap-6">
+              <div class="relative aspect-[16/10] w-28 shrink-0 overflow-hidden rounded-sm border border-line bg-surface sm:w-40"><img src={project.images[0]?.src} alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover object-top" /></div>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1"><h4 class="text-role font-semibold transition-colors group-hover:text-accent"><a href={`/work/${project.slug}/`} class="after:absolute after:inset-0">{project.name}</a></h4><span class="font-mono text-meta text-muted">{project.category}</span></div>
+                <p class="mt-1 text-body text-copy">{project.headline}</p>
+              </div>
+              <div class="flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:items-center sm:gap-6">
+                {external && <a href={external.url} target="_blank" rel="noopener noreferrer" class="relative z-10 inline-flex min-h-10 items-center gap-1.5 text-control font-semibold transition-colors hover:text-accent">{isSource ? <><Icon name="github" /> Source<span class="sr-only">: {project.name}, opens in a new tab</span></> : <>Website<span class="sr-only">: {project.name}, opens in a new tab</span> <Icon name="external" class="size-3.5" /></>}</a>}
+                <span aria-hidden="true" class="hidden items-center gap-2 text-control font-semibold text-accent sm:inline-flex">Read <Icon name="arrow" class="size-4 transition-transform motion-safe:group-hover:translate-x-1" /></span>
+              </div>
+            </article>;
+          })}
         </div>
       </div>
       <div class="mt-14 border-t border-line pt-7">

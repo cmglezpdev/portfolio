@@ -280,7 +280,11 @@ export const products: Product[] = [
     description: 'A desktop app that shows what fills the disk on a developer Mac and cleans it safely: app and package manager caches, build output such as node_modules and target, old Git worktrees from coding agents, and Docker data. Every cleanup goes through a plan you review first. Built with Rust and Tauri, in early development.',
     stack: ['Rust', 'Tauri', 'React'],
     source: 'https://github.com/cmglezpdev/reclaim',
-    images: [],
+    images: [
+      { src: '/images/projects/reclaim/overview.webp', description: 'Reclaim overview splitting 308 GB into what can go without a check, what needs a look first, and your own files.' },
+      { src: '/images/projects/reclaim/caches.webp', description: 'Reclaim caches list with size, risk, and whether each cache regenerates.' },
+      { src: '/images/projects/reclaim/worktrees.webp', description: 'Reclaim worktrees list with a safe-to-delete verdict and the branch of each worktree.' },
+    ],
     icon: '/images/projects/reclaim/icon.webp',
   },
   {
