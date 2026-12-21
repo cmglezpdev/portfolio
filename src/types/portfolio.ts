@@ -74,6 +74,21 @@ export type Project = ProjectDetails & (
   | { format: 'case-study'; problem: string; contributions: string[]; outcome: string; next: string }
 );
 
+export type ProductStage = 'available' | 'beta' | 'early';
+
+export interface Product {
+  name: string;
+  kind: string;
+  stage: ProductStage;
+  description: string;
+  stack: string[];
+  website?: string;
+  source?: string;
+  /** May be empty: the card then shows `icon` in a placeholder frame. */
+  images: ProjectImage[];
+  icon?: string;
+}
+
 export interface AdditionalWork {
   name: string;
   description: string;
