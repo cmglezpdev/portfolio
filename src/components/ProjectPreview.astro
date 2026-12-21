@@ -1,14 +1,22 @@
 ---
-import type { Project } from '../types/portfolio';
-interface Props { project: Project; loading?: 'eager' | 'lazy'; }
-const { project, loading = 'lazy' } = Astro.props;
-const caption = ['proxy', 'agents'].includes(project.visual) ? 'Integration diagram' : 'Interface illustration';
-const slides = project.images.length ? project.images : [{ src: `/images/${project.visual}.svg`, description: `${project.name}: ${caption.toLowerCase()}.` }];
-const imageClass = 'relative z-10 block h-full w-full object-contain transition-transform duration-700 motion-safe:group-hover/preview:scale-[1.025]';
+import type { Project, ProjectImage } from '../types/portfolio';
+interface Props {
+  name: string;
+  images: ProjectImage[];
+  /** Illustration shown when there are no images. */
+  visual?: Project['visual'];
+  loading?: 'eager' | 'lazy';
+  /** Fill a 16:10 frame from the top edge, so screenshots of any shape line up in a grid. */
+  cover?: boolean;
+}
+const { name, images, visual, loading = 'lazy', cover = false } = Astro.props;
+const caption = visual && ['proxy', 'agents'].includes(visual) ? 'Integration diagram' : 'Interface illustration';
+const slides = images.length || !visual ? images : [{ src: `/images/${visual}.svg`, description: `${name}: ${caption.toLowerCase()}.` }];
+const imageClass = ['relative z-10 block h-full w-full transition-transform duration-700 motion-safe:group-hover/preview:scale-[1.025]', cover ? 'object-cover object-top' : 'object-contain'];
 ---
-<div class="relative isolate aspect-[1000/650] w-full overflow-hidden bg-paper">
+<div class:list={['relative isolate w-full overflow-hidden bg-paper', cover ? 'aspect-[16/10]' : 'aspect-[1000/650]']}>
   {slides.map((slide, index) => index === 0 ? (
-    <img data-preview-main src={slide.src} alt={slide.description} loading={loading} decoding="async" class={imageClass} />
+    <img data-preview-main src={slide.src} alt={slide.description} loading={loading} decoding="async" class:list={imageClass} />
   ) : (
     <template data-preview-slide>
       <img data-preview-main src={slide.src} alt={slide.description} decoding="async" />

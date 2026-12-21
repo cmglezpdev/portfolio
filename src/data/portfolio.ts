@@ -1,4 +1,4 @@
-import type { AdditionalWork, EarlierExperience, Experience, OpenSourceContribution, Product, Profile, Project } from '../types/portfolio';
+import type { AdditionalWork, EarlierExperience, Experience, OpenSourceContribution, Product, ProductStage, Profile, Project } from '../types/portfolio';
 
 export const profile: Profile = {
   name: 'Carlos Manuel González',
@@ -238,6 +238,13 @@ export const projects: Project[] = [
 ];
 
 // Stages describe where a product is, not its version: version numbers go stale here.
+// `filled` draws a solid dot; the others get a hollow one.
+export const productStages: Record<ProductStage, { label: string; filled: boolean }> = {
+  available: { label: 'Available', filled: true },
+  beta: { label: 'Beta', filled: false },
+  early: { label: 'Early development', filled: false },
+};
+
 export const products: Product[] = [
   {
     name: 'OpenYap',

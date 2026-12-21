@@ -2,14 +2,14 @@
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import Tag from '../components/Tag.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import ProductCard from '../components/ProductCard.astro';
 import PreviewDialog from '../components/PreviewDialog.astro';
 import EmploymentPeriod from '../components/EmploymentPeriod.astro';
 import ArticleCard from '../components/ArticleCard.astro';
-import { profile, experience, earlierExperience, projects, additionalWork, about, capabilities, openSource, sectionIntros } from '../data/portfolio';
+import { profile, experience, earlierExperience, projects, products, additionalWork, about, capabilities, openSource, sectionIntros } from '../data/portfolio';
 import { pullUrl, repoUrl } from '../utils/markdown';
 import { getArticles } from '../utils/articles';
-const featured = projects.filter((project) => project.featured);
+const caseStudies = projects.filter((project) => project.featured);
 const articles = await getArticles();
 ---
 <Layout>
@@ -110,7 +110,15 @@ const articles = await getArticles();
           <span data-scroll-progress class="absolute top-0 w-px bg-accent"></span>
           <span data-scroll-marker class="absolute -left-[6px] flex size-[13px] items-center justify-center rounded-[3px] bg-accent shadow-[0_0_0_5px_var(--color-paper)]"><span class="size-1 rotate-45 bg-on-accent"></span></span>
         </div>
-        <div class="grid gap-x-8 gap-y-10 md:grid-cols-2">{featured.map((project, index) => <ProjectCard project={project} index={index} wide={index === 0} />)}</div>
+        <div class="grid gap-x-8 gap-y-14 md:grid-cols-2">{products.map((product) => <ProductCard product={product} />)}</div>
+        <div class="mt-16 border-t border-line pt-7">
+          <h3 class="mb-4 font-mono text-meta uppercase tracking-[.15em] text-muted">Case studies</h3>
+          {caseStudies.map((project) => <a href={`/work/${project.slug}/`} class="group flex items-center gap-5 border-b border-line py-5 sm:gap-6">
+            <div class="relative aspect-[16/10] w-28 shrink-0 overflow-hidden rounded-sm border border-line bg-surface sm:w-40"><img src={project.images[0]?.src} alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover object-top" /></div>
+            <div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-x-4 gap-y-1"><h4 class="text-role font-semibold transition-colors group-hover:text-accent">{project.name}</h4><span class="font-mono text-meta text-muted">{project.category}</span></div><p class="mt-1 text-body text-copy">{project.headline}</p></div>
+            <span class="hidden shrink-0 items-center gap-2 text-control font-semibold text-accent sm:inline-flex">Read<span class="sr-only">: {project.name}</span> <Icon name="arrow" class="size-4 transition-transform motion-safe:group-hover:translate-x-1" /></span>
+          </a>)}
+        </div>
       </div>
       <div class="mt-14 border-t border-line pt-7">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-4"><h3 class="font-mono text-meta uppercase tracking-[.15em] text-muted">Also on my workbench</h3><a href="https://github.com/cmglezpdev?tab=repositories" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-9 items-center gap-2 font-mono text-meta text-muted hover:text-accent">More on GitHub <Icon name="external" class="size-3" /><span class="sr-only">, opens in a new tab</span></a></div>

@@ -109,6 +109,8 @@ function initProjectPreview(): void {
   const caption = dialog.querySelector('#preview-caption');
   const imageContainer = dialog.querySelector('[data-preview-image]');
   const projectLink = dialog.querySelector('[data-preview-link]');
+  const projectLinkLabel = dialog.querySelector('[data-preview-link-label]');
+  const projectLinkNewTab = dialog.querySelector('[data-preview-link-new-tab]');
   const closeButton = dialog.querySelector('[data-close-preview]');
   const controls = dialog.querySelector('[data-preview-controls]');
   const counter = dialog.querySelector('[data-preview-counter]');
@@ -162,6 +164,17 @@ function initProjectPreview(): void {
       projectLink.setAttribute('href', button.dataset.href || '/#work');
       // Article images have no project page to link to.
       if (projectLink instanceof HTMLElement) projectLink.hidden = !button.dataset.href;
+      // Products link out to their website or source instead of a project page.
+      const externalLabel = button.dataset.externalLabel;
+      if (projectLinkLabel) projectLinkLabel.textContent = externalLabel || 'Read project';
+      if (projectLinkNewTab instanceof HTMLElement) projectLinkNewTab.hidden = !externalLabel;
+      if (externalLabel) {
+        projectLink.setAttribute('target', '_blank');
+        projectLink.setAttribute('rel', 'noopener noreferrer');
+      } else {
+        projectLink.removeAttribute('target');
+        projectLink.removeAttribute('rel');
+      }
       slides = [source];
       button.querySelectorAll('template[data-preview-slide]').forEach((template) => {
         if (!(template instanceof HTMLTemplateElement)) return;
