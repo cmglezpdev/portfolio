@@ -1,0 +1,37 @@
+---
+import ProjectPreview from './ProjectPreview.astro';
+import Icon from './Icon.astro';
+import Tag from './Tag.astro';
+import { productStages } from '../data/portfolio';
+import type { Product } from '../types/portfolio';
+interface Props { product: Product; }
+const { product } = Astro.props;
+const stage = productStages[product.stage];
+const caption = product.images.length > 1 ? `Screenshots · ${product.images.length}` : 'Screenshot';
+const linkClass = 'inline-flex min-h-10 items-center gap-1.5 text-control font-semibold transition-colors hover:text-accent';
+---
+<article data-project-card class="min-w-0 border-t border-line pt-6">
+  {product.images.length > 0 ? (
+    <a href={product.images[0].src} data-preview aria-haspopup="dialog" data-title={product.name} data-href={product.website ?? product.source} data-external-label={product.website ? 'Visit website' : 'View source'} data-caption={caption} aria-label={`Enlarge ${product.name} screenshots`} class="group/preview relative block w-full cursor-zoom-in overflow-hidden rounded-sm border border-line text-left">
+      <ProjectPreview name={product.name} images={product.images} cover />
+      <span class="absolute bottom-3 left-3 rounded-sm bg-paper/90 px-2 py-1 font-mono text-meta text-muted">{caption}</span>
+    </a>
+  ) : (
+    <div class="relative flex aspect-[16/10] w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-sm border border-line bg-surface">
+      <div aria-hidden="true" class="absolute inset-0 bg-[radial-gradient(color-mix(in_srgb,var(--color-ink)_15%,transparent)_1px,transparent_1px)] bg-size-[12px_12px] mask-[radial-gradient(ellipse,black,transparent_75%)]"></div>
+      {product.icon && <img src={product.icon} alt="" width="64" height="64" loading="lazy" decoding="async" class="relative size-16" />}
+      <span class="relative font-mono text-meta tracking-[.12em] text-muted">SCREENSHOTS SOON</span>
+    </div>
+  )}
+  <p class="mt-5 mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-meta uppercase tracking-[.1em] text-muted">
+    <span>{product.kind}</span>
+    <span class="inline-flex items-center gap-1.5"><span aria-hidden="true" class:list={['size-1.5 rounded-full', stage.filled ? 'bg-accent' : 'border border-accent']}></span>{stage.label}</span>
+  </p>
+  <h3 class="text-2xl font-semibold tracking-[-.03em]">{product.name}</h3>
+  <p class="mt-2 max-w-md text-body text-copy">{product.description}</p>
+  <div class="mt-4 flex flex-wrap gap-1.5">{product.stack.map((label) => <Tag label={label} />)}</div>
+  <div class="mt-3 flex flex-wrap items-center gap-x-5">
+    {product.website && <a href={product.website} target="_blank" rel="noopener noreferrer" class={linkClass}>Website<span class="sr-only">: {product.name}, opens in a new tab</span> <Icon name="external" class="size-3.5" /></a>}
+    {product.source && <a href={product.source} target="_blank" rel="noopener noreferrer" class={linkClass}><Icon name="github" /> Source<span class="sr-only">: {product.name}, opens in a new tab</span></a>}
+  </div>
+</article>

@@ -1,5 +1,5 @@
-import { about, additionalWork, capabilities, earlierExperience, experience, openSource, profile, projects, sectionIntros } from '../data/portfolio';
-import type { EmploymentPeriod, Project } from '../types/portfolio';
+import { about, additionalWork, capabilities, earlierExperience, experience, openSource, productStages, products, profile, projects, sectionIntros } from '../data/portfolio';
+import type { EmploymentPeriod, Product, Project } from '../types/portfolio';
 import { articleMarkdown, articlePath, formatArticleDate, readingMinutes, type Article } from './articles';
 import { formatEmploymentPeriod } from './employment-period';
 
@@ -87,6 +87,12 @@ export function renderHome(articles: Article[], site?: URL): string {
     `Tags: ${project.tags.join(', ')}`,
     ...project.links.map((link) => `[${link.label}](${link.url})`),
   ].join('\n\n');
+  const productEntry = (product: Product): string => [
+    `### ${product.name}`,
+    `${product.kind} · ${productStages[product.stage].label}. ${product.description}`,
+    `Stack: ${product.stack.join(', ')}`,
+    [product.website && `[Website](${product.website})`, product.source && `[Source](${product.source})`].filter(Boolean).join(' · '),
+  ].join('\n\n');
 
   return blocks(
     `# ${profile.name}`,
@@ -122,6 +128,7 @@ export function renderHome(articles: Article[], site?: URL): string {
     ].join('\n\n')),
     '## Selected work',
     sectionIntros.work.join(' '),
+    ...products.map(productEntry),
     ...featured.map(projectEntry),
     caseStudies.length > 0 && '## Case studies',
     ...caseStudies.map(projectEntry),

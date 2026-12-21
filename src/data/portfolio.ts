@@ -1,4 +1,4 @@
-import type { AdditionalWork, EarlierExperience, Experience, OpenSourceContribution, Profile, Project } from '../types/portfolio';
+import type { AdditionalWork, EarlierExperience, Experience, OpenSourceContribution, Product, ProductStage, Profile, Project } from '../types/portfolio';
 
 export const profile: Profile = {
   name: 'Carlos Manuel González',
@@ -237,13 +237,98 @@ export const projects: Project[] = [
   },
 ];
 
+// Stages describe where a product is, not its version: version numbers go stale here.
+// `filled` draws a solid dot; the others get a hollow one.
+export const productStages: Record<ProductStage, { label: string; filled: boolean }> = {
+  available: { label: 'Available', filled: true },
+  beta: { label: 'Beta', filled: false },
+  early: { label: 'Early development', filled: false },
+};
+
+export const products: Product[] = [
+  {
+    name: 'OpenYap',
+    kind: 'macOS app · Dictation',
+    stage: 'available',
+    description: 'Open-source dictation for macOS. Press a hotkey, speak, and it pastes the cleaned text at your cursor, using your own API key.',
+    stack: ['Electron', 'React', 'Swift', 'AI SDK'],
+    website: 'https://openyap.cmglezp.dev',
+    source: 'https://github.com/cmglezpdev/openyap',
+    images: [
+      { src: '/images/projects/openyap/banner.webp', description: 'OpenYap analytics view with words, audio time, requests, and cost, above a dictation in progress.' },
+      { src: '/images/projects/openyap/website.webp', description: 'OpenYap website: stop typing, talk into any app.' },
+    ],
+  },
+  {
+    name: 'Dogear',
+    kind: 'macOS app · Reading',
+    stage: 'available',
+    description: 'A free PDF and EPUB reader for Mac with highlights, notes, ink, and reading stats. Your books and notes stay on your computer. Next I want an MCP server so an AI agent can read a book together with my notes on it.',
+    stack: ['Electron', 'React', 'PDF.js', 'foliate-js'],
+    website: 'https://dogear.cmglezp.dev',
+    source: 'https://github.com/cmglezpdev/dogear',
+    images: [
+      { src: '/images/projects/dogear/reader.webp', description: 'Dogear reading view with highlights, a freehand stroke, a sticky note, and the notes panel.' },
+      { src: '/images/projects/dogear/statistics.webp', description: 'Dogear reading statistics with streaks, a calendar of reading days, and progress by book.' },
+      { src: '/images/projects/dogear/website.webp', description: 'Dogear website, where you can highlight lines and leave notes on the page itself.' },
+    ],
+  },
+  {
+    name: 'Reclaim',
+    kind: 'macOS app · Developer tooling',
+    stage: 'early',
+    description: 'A desktop app that shows what fills the disk on a developer Mac and cleans it safely: app and package manager caches, build output such as node_modules and target, old Git worktrees from coding agents, and Docker data. Every cleanup goes through a plan you review first. Built with Rust and Tauri, in early development.',
+    stack: ['Rust', 'Tauri', 'React'],
+    source: 'https://github.com/cmglezpdev/reclaim',
+    images: [
+      { src: '/images/projects/reclaim/overview.webp', description: 'Reclaim overview splitting 308 GB into what can go without a check, what needs a look first, and your own files.' },
+      { src: '/images/projects/reclaim/caches.webp', description: 'Reclaim caches list with size, risk, and whether each cache regenerates.' },
+      { src: '/images/projects/reclaim/worktrees.webp', description: 'Reclaim worktrees list with a safe-to-delete verdict and the branch of each worktree.' },
+    ],
+    icon: '/images/projects/reclaim/icon.webp',
+  },
+  {
+    name: 'Refined AzDO',
+    kind: 'Browser extension · Developer tooling',
+    stage: 'available',
+    description: 'A browser extension that adds many small improvements to Azure DevOps, in the spirit of Refined GitHub. It started with pull requests, and I am extending it to the rest of the site.',
+    stack: ['TypeScript', 'WXT', 'React'],
+    source: 'https://github.com/cmglezpdev/refined-azdo',
+    images: [
+      { src: '/images/projects/refined-azdo/pr-page.webp', description: 'Refined AzDO on a pull request page: the merge order of dependent pull requests and a menu of agent prompts.' },
+      { src: '/images/projects/refined-azdo/pr-list.webp', description: 'Refined AzDO pull request list with comment counts, reviewers, and the status of each required check.' },
+      { src: '/images/projects/refined-azdo/files.webp', description: 'Refined AzDO files view with a file tree search, change markers, and a filter for tests.' },
+      { src: '/images/projects/refined-azdo/blame.webp', description: 'Refined AzDO blame in a pull request diff, with the author and commit of each line.' },
+    ],
+  },
+  {
+    name: 'Veta',
+    kind: 'CLI · Developer tooling',
+    stage: 'beta',
+    description: 'A CLI that turns a YouTube video or playlist into a clean Markdown transcript, with chapters as headings and every paragraph linked to its exact second. It also writes a prompt so your AI agent can turn the transcript into timestamped study notes. Open source, in beta.',
+    stack: ['TypeScript', 'Node', 'yt-dlp'],
+    website: 'https://veta.cmglezp.dev',
+    source: 'https://github.com/cmglezpdev/veta',
+    images: [
+      { src: '/images/projects/veta/website.webp', description: 'Veta website, laid out like a terminal UI, with saved videos and a transcript preview.' },
+      { src: '/images/projects/veta/banner.webp', description: 'Veta banner: a video turned into a chaptered transcript with timestamps.' },
+    ],
+  },
+  {
+    name: 'Caffeinate',
+    kind: 'Desktop app · CLI',
+    stage: 'available',
+    description: 'A menu bar app and command-line tool that keeps your computer awake while a build, a download, or any long task runs. Built with Rust and Tauri for macOS, Windows, and Linux.',
+    stack: ['Rust', 'Tauri'],
+    website: 'https://caffeinate.cmglezp.dev',
+    source: 'https://github.com/cmglezpdev/caffeinate',
+    images: [
+      { src: '/images/projects/caffeinate/website.webp', description: 'Caffeinate website with the install command and the menu bar cup.' },
+    ],
+  },
+];
+
 export const additionalWork: AdditionalWork[] = [
-  { name: 'OpenYap', description: 'Open-source dictation for macOS. Press a hotkey, speak, and it pastes the cleaned text at your cursor, using your own API key.', tag: 'macOS app · Dictation', url: 'https://openyap.cmglezp.dev' },
-  { name: 'Dogear', description: 'A free PDF and EPUB reader for Mac with highlights, notes, ink, and reading stats. Your books and notes stay on your computer. Next I want an MCP server so an AI agent can read a book together with my notes on it.', tag: 'macOS app · Reading', url: 'https://dogear.cmglezp.dev' },
-  { name: 'Caffeinate', description: 'A menu bar app and command-line tool that keeps your computer awake while a build, a download, or any long task runs. Built with Rust and Tauri for macOS, Windows, and Linux.', tag: 'Desktop app · CLI', url: 'https://caffeinate.cmglezp.dev' },
-  { name: 'Veta', description: 'A CLI that turns a YouTube video or playlist into a clean Markdown transcript, with chapters as headings and every paragraph linked to its exact second. It also writes a prompt so your AI agent can turn the transcript into timestamped study notes. Open source, in beta.', tag: 'CLI · Developer tooling', url: 'https://veta.cmglezp.dev' },
-  { name: 'Refined AzDO', description: 'A browser extension that adds many small improvements to Azure DevOps, in the spirit of Refined GitHub. It started with pull requests, and I am extending it to the rest of the site.', tag: 'Browser extension · Developer tooling', url: 'https://github.com/cmglezpdev/refined-azdo' },
-  { name: 'Reclaim', description: 'A desktop app that shows what fills the disk on a developer Mac and cleans it safely: app and package manager caches, build output such as node_modules and target, old Git worktrees from coding agents, and Docker data. Every cleanup goes through a plan you review first. Built with Rust and Tauri, in early development.', tag: 'macOS app · Developer tooling', url: 'https://github.com/cmglezpdev/reclaim' },
   { name: 'Eta Harness', description: 'A local coding agent with a web UI, on the Vercel AI SDK. I build each part of an agent harness on its own, write an ADR for every decision, and document how the part works. It is a coding agent so it can practice on a real shell and filesystem, not on invented tools.', tag: 'AI agents · Learning project', url: 'https://github.com/cmglezpdev/eta-harness' },
   { name: 'AWS & Terraform lab', description: 'Hands-on AWS and Terraform exercises with deployment tests, architecture diagrams, and notes on service choices.', tag: 'Cloud · Learning projects', url: 'https://github.com/cmglezpdev/terraform-aws-lab' },
   { name: 'QR Generator', description: 'A free QR-code generator with configurable styles and no account required. Shared publicly, with feedback from people using it.', tag: 'Web tool · QR codes', url: 'https://qr-generator.linkseek.app/' },
