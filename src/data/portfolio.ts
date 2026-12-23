@@ -304,8 +304,8 @@ export const products: Product[] = [
   {
     name: 'Veta',
     kind: 'CLI · Developer tooling',
-    stage: 'beta',
-    description: 'A CLI that turns a YouTube video or playlist into a clean Markdown transcript, with chapters as headings and every paragraph linked to its exact second. It also writes a prompt so your AI agent can turn the transcript into timestamped study notes. Open source, in beta.',
+    stage: 'available',
+    description: 'A CLI that turns a YouTube video or playlist into a clean Markdown transcript, with chapters as headings and every paragraph linked to its exact second. It also writes a prompt so your AI agent can turn the transcript into timestamped study notes. Open source.',
     stack: ['TypeScript', 'Node', 'yt-dlp'],
     website: 'https://veta.cmglezp.dev',
     source: 'https://github.com/cmglezpdev/veta',
