@@ -293,6 +293,7 @@ export const products: Product[] = [
     stage: 'available',
     description: 'A browser extension that adds many small improvements to Azure DevOps, in the spirit of Refined GitHub. It started with pull requests, and I am extending it to the rest of the site.',
     stack: ['TypeScript', 'WXT', 'React'],
+    website: 'https://refined-azdo.cmglezp.dev',
     source: 'https://github.com/cmglezpdev/refined-azdo',
     images: [
       { src: '/images/projects/refined-azdo/pr-page.webp', description: 'Refined AzDO on a pull request page: the merge order of dependent pull requests and a menu of agent prompts.' },
