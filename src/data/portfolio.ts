@@ -296,10 +296,11 @@ export const products: Product[] = [
     website: 'https://refined-azdo.cmglezp.dev',
     source: 'https://github.com/cmglezpdev/refined-azdo',
     images: [
-      { src: '/images/projects/refined-azdo/pr-page.webp', description: 'Refined AzDO on a pull request page: the merge order of dependent pull requests and a menu of agent prompts.' },
-      { src: '/images/projects/refined-azdo/pr-list.webp', description: 'Refined AzDO pull request list with comment counts, reviewers, and the status of each required check.' },
-      { src: '/images/projects/refined-azdo/files.webp', description: 'Refined AzDO files view with a file tree search, change markers, and a filter for tests.' },
-      { src: '/images/projects/refined-azdo/blame.webp', description: 'Refined AzDO blame in a pull request diff, with the author and commit of each line.' },
+      { src: '/images/projects/refined-azdo/website.webp', description: 'Refined AzDO website: Azure DevOps, refined, with the pull request list as the extension shows it.' },
+      { src: '/images/projects/refined-azdo/status.webp', description: 'Refined AzDO shows what each pull request waits on, with every required check behind its icon.' },
+      { src: '/images/projects/refined-azdo/prompt.webp', description: 'Refined AzDO prompt menu that hands the active comments of a pull request to your coding agent.' },
+      { src: '/images/projects/refined-azdo/repository.webp', description: 'Refined AzDO files view, where the tree can browse the whole repository and not only the changed files.' },
+      { src: '/images/projects/refined-azdo/blame.webp', description: 'Refined AzDO blame on click, with the author, date, commit and pull request of a line.' },
     ],
   },
   {
