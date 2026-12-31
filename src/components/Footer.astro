@@ -15,8 +15,15 @@ import Icon from './Icon.astro';
     <a href={`mailto:${profile.email}`} class="mt-7 inline-block break-all border-b border-ink/30 pb-1 text-body transition-colors hover:border-accent hover:text-accent">{profile.email}</a>
   </section>
   <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-line py-7 font-mono text-meta text-muted">
-    <p>© {new Date().getUTCFullYear()} Carlos Manuel González</p>
+    <p>© <span data-current-year>{new Date().getUTCFullYear()}</span> Carlos Manuel González</p>
     <div class="flex flex-wrap gap-6">{profile.socials.map((social) => <a href={social.url} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-8 items-center gap-1.5 hover:text-accent">{social.label}<Icon name="external" class="size-3" /><span class="sr-only">, opens in a new tab</span></a>)}</div>
     <a href="#top" class="inline-flex min-h-8 items-center gap-2 hover:text-accent">Back to top <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
+
+<script>
+  // Keep the copyright year fresh between static site deployments.
+  document.querySelectorAll<HTMLElement>('[data-current-year]').forEach((element) => {
+    element.textContent = String(new Date().getFullYear());
+  });
+</script>
